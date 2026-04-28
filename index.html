@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portafolio | Juan Pablo Osuna</title>
+
+<style>
+
+/* ESTILO GENERAL */
+
+:root {
+  --bg: #eef2ff;
+  --surface: #ffffff;
+  --surface-strong: #f8fbff;
+  --text: #1f2937;
+  --text-muted: #4b5563;
+  --primary: #2563eb;
+  --accent: #38bdf8;
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), transparent 30%),
+              radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.12), transparent 25%),
+              var(--bg);
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* HEADER */
+
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  text-align: center;
+  padding: 50px 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  letter-spacing: -0.05em;
+}
+
+header p {
+  margin: 16px auto 0;
+  max-width: 720px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.hero-actions {
+  margin-top: 30px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+nav {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+nav a:hover {
+  background: rgba(56, 189, 248, 0.24);
+  transform: translateY(-1px);
+}
+
+.hero-actions .btn {
+  min-width: 160px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 1);
+  color: var(--text);
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.08);
+}
+
+/* SECCIONES */
+
+section {
+  max-width: 1040px;
+  margin: 32px auto;
+  padding: 50px 32px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 32px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+section:nth-of-type(even) {
+  background: rgba(247, 250, 255, 0.94);
+}
+
+h2 {
+  margin-bottom: 22px;
+  font-size: 1.9rem;
+  position: relative;
+  display: inline-block;
+  letter-spacing: -0.03em;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+p,
+ul,
+li {
+  line-height: 1.75;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+li::before {
+  content: "•";
+  position: absolute;
+  left: -14px;
+  color: var(--primary);
+  font-size: 1.2rem;
+  line-height: 1.75;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* FOTO */
+
+.foto {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.foto img {
+  width: 190px;
+  border-radius: 50%;
+  border: 5px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* PROYECTOS */
+
+.proyectos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--surface);
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 55%);
+  border-radius: 50%;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.14);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+.card b {
+  color: var(--text);
+}
+
+/* HABILIDADES */
+
+.section-subtitle {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  max-width: 720px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.skill {
+  background: rgba(56, 189, 248, 0.16);
+  color: #0f172a;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.service-card {
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.service-flag {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(56, 189, 248, 0.16);
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.service-card h3,
+.experience-card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.service-card p,
+.experience-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.certification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.certification-item {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 20px;
+  padding: 14px 18px;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.experience-card {
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.experience-flag {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(56, 189, 248, 0.16);
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.experience-card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.experience-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* BOTONES */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 16px 32px rgba(56, 189, 248, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(56, 189, 248, 0.22);
+  opacity: 0.96;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0f172a;
+  color: #d1d5db;
+  text-align: center;
+  padding: 24px 20px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .proyectos,
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 40px 18px;
+  }
+
+  section {
+    padding: 36px 18px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Juan Pablo Osuna</h1>
+
+<p>Desarrollador de Software | Tecnologías de la Información</p>
+
+<div class="hero-actions">
+  <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+  <a href="#contacto" class="btn btn-secondary">Contactarme</a>
+</div>
+
+<nav>
+  <a href="#sobre">Sobre mí</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#experiencia">Experiencia</a>
+  <a href="#idiomas">Idiomas</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+</header>
+
+<!-- SOBRE MI -->
+
+<section id="sobre">
+
+<h2>Sobre mi</h2>
+
+<div class="foto">
+
+<img src="foto.jpg" alt="Foto profesional">
+
+</div>
+
+<p>
+
+Soy estudiante de Tecnologias de la Informacion con interes en el desarrollo de software y aplicaciones web.  
+Me especializo en el desarrollo de aplicaciones utilizando Java, bases de datos MySQL y diseño de interfaces graficas.
+
+</p>
+
+<p>
+
+He desarrollado diferentes proyectos academicos orientados a resolver problemas reales, aplicando principios de programacion orientada a objetos, bases de datos relacionales y diseño de interfaces.
+
+</p>
+
+</section>
+
+<!-- PROYECTOS -->
+
+<section id="proyectos">
+
+<h2>Proyectos</h2>
+
+<div class="proyectos">
+
+<div class="card">
+
+<h3>Sistema de Reservaciones de Hotel</h3>
+
+<p>
+
+Aplicacion desarrollada en Java que permite administrar reservaciones de habitaciones, gestionar clientes y controlar la disponibilidad de habitaciones mediante una base de datos MySQL.
+
+</p>
+
+<p><b>Tecnologias:</b> Java, MySQL, NetBeans, Swing</p>
+
+<a href="#" class="btn">Repositorio</a>
+
+</div>
+
+<div class="card">
+
+<h3>Sistema de Cotizacion para Carpinteria</h3>
+
+<p>
+
+Sistema desarrollado en Java que permite generar cotizaciones de muebles segun materiales, acabados y medidas. Incluye gestion de sucursales, clientes y productos.
+
+</p>
+
+<p><b>Tecnologias:</b> Java, MySQL, Programacion Orientada a Objetos</p>
+
+<a href="#" class="btn">Repositorio</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section id="servicios">
+
+<h2>Servicios</h2>
+<p class="section-subtitle">Soluciones claras para tus desafíos de software, desde interfaces web hasta proyectos basados en datos.</p>
+
+<div class="service-grid">
+
+<div class="service-card">
+  <div class="service-flag">🌐</div>
+  <h3>Desarrollo Web</h3>
+  <p>Interfaz limpia, responsive y accesible para que tus aplicaciones se vean bien en todas las pantallas.</p>
+</div>
+
+<div class="service-card">
+  <div class="service-flag">🗄️</div>
+  <h3>Datos y Bases</h3>
+  <p>Modelos y consultas eficientes en MySQL para respaldar aplicaciones con información organizada.</p>
+</div>
+
+<div class="service-card">
+  <div class="service-flag">🔧</div>
+  <h3>Aplicaciones Java</h3>
+  <p>Desarrollo de lógica robusta y proyectos escalables usando Java y buenas prácticas de programación.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+
+<h2>Habilidades Técnicas</h2>
+
+<h3>Lenguajes</h3>
+<p class="section-subtitle">Herramientas de programación que uso con confianza en proyectos reales.</p>
+
+<div class="skills">
+
+<span class="skill"><span class="skill-icon">☕</span>Java</span>
+<span class="skill"><span class="skill-icon">🗄️</span>SQL</span>
+<span class="skill"><span class="skill-icon">🌐</span>HTML</span>
+<span class="skill"><span class="skill-icon">🎨</span>CSS</span>
+
+</div>
+
+<h3>Herramientas</h3>
+<p class="section-subtitle">Plataformas y entornos que utilizo para construir, probar y entregar soluciones.</p>
+
+<div class="skills">
+
+<span class="skill"><span class="skill-icon">🛠️</span>NetBeans</span>
+<span class="skill"><span class="skill-icon">🧱</span>MySQL</span>
+<span class="skill"><span class="skill-icon">📊</span>MySQL Workbench</span>
+<span class="skill"><span class="skill-icon">🐙</span>GitHub</span>
+
+</div>
+
+<h3>Conceptos</h3>
+<p class="section-subtitle">Bases técnicas que aplico en cada proyecto para lograr resultados confiables.</p>
+
+<div class="skills">
+
+<span class="skill"><span class="skill-icon">🧠</span>POO</span>
+<span class="skill"><span class="skill-icon">🧩</span>Bases de datos relacionales</span>
+<span class="skill"><span class="skill-icon">✨</span>Diseño de interfaces</span>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCIA -->
+
+<section id="experiencia">
+
+<h2>Experiencia</h2>
+
+<div class="experience-grid">
+
+<div class="experience-card">
+  <div class="experience-flag">💼</div>
+  <h3>Prácticas profesionales</h3>
+  <p>Participé en la mejora de procesos y pruebas funcionales para un proyecto académico, aportando control de calidad y documentación clara.</p>
+</div>
+
+<div class="experience-card">
+  <div class="experience-flag">🧰</div>
+  <h3>Proyecto destacado</h3>
+  <p>Desarrollé un sistema de gestión con integración de base de datos, cumpliendo requerimientos y adaptando el diseño a necesidades reales.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- IDIOMAS -->
+
+<section id="idiomas">
+
+<h2>Idiomas</h2>
+
+<ul>
+
+<li>Español — Nativo</li>
+<li>Inglés — Intermedio</li>
+<li>Francés — Básico</li>
+
+</ul>
+
+</section>
+
+<!-- CV -->
+
+<section>
+
+<h2>Curriculum Vitae</h2>
+
+<p>Puedes descargar mi curriculum en formato PDF.</p>
+
+<a href="cv.pdf" class="btn">Descargar CV</a>
+
+</section>
+
+<!-- CERTIFICACIONES -->
+
+<section>
+
+<h2>Certificaciones</h2>
+
+<ul class="certification-list">
+
+<li class="certification-item">Curso de Programacion en Java</li>
+<li class="certification-item">Curso de Bases de Datos MySQL</li>
+<li class="certification-item">Fundamentos de Desarrollo Web</li>
+
+</ul>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+<h2>Contacto</h2>
+
+<p><b>Nombre:</b> Juan Pablo Osuna</p>
+
+<p><b>Email:</b> juanpablo@email.com</p>
+
+<p><b>GitHub:</b> https://github.com/juanpablo</p>
+
+<div class="contact-actions">
+  <a href="mailto:juanpablo@email.com" class="btn btn-secondary">Enviar correo</a>
+  <a href="https://github.com/juanpablo" class="btn">Visitar GitHub</a>
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Juan Pablo Osuna - Portafolio Web</p>
+
+</footer>
+
+</body>
+
+</html>
